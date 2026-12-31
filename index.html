@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MahyarZone | نسخه 2.0</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- صفحه خوش آمدگویی -->
+  <div id="welcomeScreen">
+    <div class="welcome-content">
+      <h1>MahyarZone</h1>
+      <p>به دنیای سرگرمی خوش آمدی!</p>
+      <button onclick="enterWebsite()">ورود به سایت</button>
+    </div>
+  </div>
+
+  <!-- هدر -->
+  <header>
+    <h2>Mahyar<span>Zone</span></h2>
+    <button id="themeButton" onclick="toggleTheme()">☀️ تغییر تم</button>
+  </header>
+
+  <!-- منو -->
+  <nav>
+    <a href="#home">خانه</a>
+    <a href="#dashboard">داشبورد</a>
+    <a href="#games">بازی‌ها</a>
+    <a href="#profile">پروفایل</a>
+    <a href="#achievements">دستاوردها</a>
+    <a href="#wheel">گردونه</a>
+    <a href="#music">موزیک</a>
+    <a href="#contact">ارتباط</a>
+  </nav>
+
+  <main>
+
+    <!-- صفحه اصلی -->
+    <section id="home" class="hero">
+      <h1>به MahyarZone خوش آمدی!</h1>
+      <p>اینجا دنیای بازی، سرگرمی و چالش‌های توست.</p>
+      <div class="score-box">
+        امتیاز کل: <span id="score">۰</span>
+      </div>
+    </section>
+
+    <!-- داشبورد -->
+    <section id="dashboard" class="panel">
+      <h2>📊 داشبورد</h2>
+      <div class="dashboard-grid">
+        <div class="stat-card">
+          <h3>امتیاز من</h3>
+          <p id="dashboardScore">۰</p>
+        </div>
+        <div class="stat-card">
+          <h3>ساعت</h3>
+          <p id="liveClock">--:--:--</p>
+        </div>
+        <div class="stat-card">
+          <h3>تاریخ</h3>
+          <p id="liveDate">---</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- بازی‌ها -->
+    <section id="games" class="panel">
+      <h2>🎮 بازی‌های کوچک</h2>
+
+      <div class="game-card">
+        <h3>🔢 حدس عدد</h3>
+        <p>یک عدد بین ۱ تا ۱۰ حدس بزن.</p>
+        <input type="number" id="guessInput" min="1" max="10" placeholder="عددت را وارد کن">
+        <button onclick="guessNumber()">حدس بزن</button>
+        <p id="guessResult"></p>
+      </div>
+
+      <div class="game-card">
+        <h3>✊ سنگ، کاغذ، قیچی</h3>
+        <button onclick="playRPS('سنگ')">✊ سنگ</button>
+        <button onclick="playRPS('کاغذ')">✋ کاغذ</button>
+        <button onclick="playRPS('قیچی')">✌️ قیچی</button>
+        <p id="rpsResult"></p>
+      </div>
+    </section>
+
+    <!-- پروفایل -->
+    <section id="profile" class="panel">
+      <h2>👤 پروفایل من</h2>
+      <div id="avatar" class="avatar">😎</div>
+      <h3 id="profileName">مهیار</h3>
+
+      <input id="nameInput" placeholder="نام نمایشی جدید">
+      <select id="avatarInput">
+        <option>😎</option>
+        <option>👑</option>
+        <option>🎮</option>
+        <option>🔥</option>
+        <option>🐉</option>
+        <option>🚀</option>
+      </select>
+
+      <button onclick="saveProfile()">ذخیره پروفایل</button>
+    </section>
+
+    <!-- دستاوردها -->
+    <section id="achievements" class="panel">
+      <h2>🏆 دستاوردهای من</h2>
+      <div id="achievementList" class="achievement-grid"></div>
+    </section>
+
+    <!-- گردونه -->
+    <section id="wheel" class="panel">
+      <h2>🎡 گردونه امتیاز</h2>
+      <div class="wheel" id="wheelGraphic">🎁</div>
+      <p id="wheelResult">گردونه را بچرخان و امتیاز بگیر!</p>
+      <button id="spinButton" onclick="spinWheel()">چرخاندن گردونه</button>
+    </section>
+
+    <!-- موزیک -->
+    <section id="music" class="panel">
+      <h2>🎵 موزیک‌پلیر</h2>
+      <p>فایل موسیقی خودت را انتخاب کن.</p>
+      <input type="file" id="musicFile" accept="audio/*">
+      <audio id="audioPlayer" controls></audio>
+      <p id="musicStatus">هنوز فایلی انتخاب نشده است.</p>
+    </section>
+
+    <!-- چالش -->
+    <section class="panel">
+      <h2>🎯 چالش روز</h2>
+      <p>چالش امروز را انجام بده و ۱۰ امتیاز بگیر.</p>
+      <button onclick="dailyChallenge()">انجام چالش</button>
+    </section>
+
+    <!-- ارتباط -->
+    <section id="contact" class="panel">
+      <h2>📩 ارتباط با من</h2>
+      <p>برای ارتباط از طریق ایمیل اقدام کن.</p>
+      <a class="email-link" href="mailto:Mahyarhajihashemi@gmail.com">
+        ارسال ایمیل
+      </a>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>MahyarZone © 2027 | ساخته شده با ❤️</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
