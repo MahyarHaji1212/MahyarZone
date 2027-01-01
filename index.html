@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080611">
+  <title>MAHYARZONE 5.1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-three"></div>
+
+  <!-- Side Decorations -->
+  <div class="side-decoration left-decoration">✦<br>◈<br>✧<br>◇</div>
+  <div class="side-decoration right-decoration">◇<br>✧<br>◈<br>✦</div>
+
+  <!-- Swords -->
+  <button class="edge-sword sword-left" onclick="swingSword(this)" aria-label="شمشیر چپ">
+    <span class="sword-blade"></span>
+    <span class="sword-guard"></span>
+    <span class="sword-handle"></span>
+    <span class="sword-gem"></span>
+  </button>
+
+  <button class="edge-sword sword-right" onclick="swingSword(this)" aria-label="شمشیر راست">
+    <span class="sword-blade"></span>
+    <span class="sword-guard"></span>
+    <span class="sword-handle"></span>
+    <span class="sword-gem"></span>
+  </button>
+
+  <!-- Welcome -->
+  <div class="welcome" id="welcome">
+    <div class="welcome-box">
+      <div class="welcome-symbol">⚔</div>
+      <h1>MAHYARZONE</h1>
+      <h2>GAMING EXPERIENCE</h2>
+      <p>به دنیای گیمینگ خوش آمدی!</p>
+      <button onclick="enterSite()">ورود به سایت</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">MAHYAR<span>ZONE</span><small>5.1</small></div>
+    <button onclick="toggleTheme()">☀ تغییر تم</button>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#home">خانه</a>
+    <a href="#dashboard">داشبورد</a>
+    <a href="#games">بازی‌ها</a>
+    <a href="#recommended">پیشنهادها</a>
+    <a href="#profile">پروفایل</a>
+    <a href="#achievements">دستاوردها</a>
+    <a href="#wheel">گردونه</a>
+    <a href="#contact">ارتباط</a>
+  </nav>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">WELCOME TO THE NEXT LEVEL</span>
+        <h1>به <span>MAHYARZONE</span> خوش آمدی</h1>
+        <p>دنیایی برای بازی، رقابت و سرگرمی!</p>
+        <a href="#games" class="main-link">شروع بازی‌ها</a>
+      </div>
+
+      <div class="hero-art">
+        <div class="hero-ring"></div>
+        <div class="hero-icon">⚔️</div>
+        <span class="hero-star star-one">✦</span>
+        <span class="hero-star star-two">✧</span>
+        <span class="hero-star star-three">✦</span>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="section" id="dashboard">
+      <h2>داشبورد <span>YOUR GAMING STATUS</span></h2>
+
+      <div class="dashboard-grid">
+        <div class="card clock-card">
+          <h3>⏰ ساعت</h3>
+          <div id="clock">00:00:00</div>
+          <p id="date">...</p>
+        </div>
+
+        <div class="card">
+          <h3>🏆 امتیاز کل</h3>
+          <div class="big-number" id="score">0</div>
+          <p>امتیازهای کسب‌شده</p>
+        </div>
+
+        <div class="card">
+          <h3>⭐ سطح بازیکن</h3>
+          <div class="big-number" id="level">1</div>
+          <p id="xpText">0 / 100 XP</p>
+          <div class="xp-bar">
+            <div id="xpProgress"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Nowruz Countdown -->
+    <section class="section" id="nowruz">
+      <div class="card nowruz-card">
+        <span class="nowruz-label">🌸 SPECIAL EVENT</span>
+        <h2>شمارش معکوس تا نوروز ۱۴۰۶</h2>
+        <p>لحظه تحویل سال نزدیک است!</p>
+
+        <div class="nowruz-timer">
+          <div><strong id="nowruzDays">000</strong><span>روز</span></div>
+          <div><strong id="nowruzHours">00</strong><span>ساعت</span></div>
+          <div><strong id="nowruzMinutes">00</strong><span>دقیقه</span></div>
+          <div><strong id="nowruzSeconds">00</strong><span>ثانیه</span></div>
+        </div>
+
+        <div class="nowruz-message" id="nowruzMessage">
+          منتظر بهار باش... 🌱
+        </div>
+      </div>
+    </section>
+
+    <!-- Games -->
+    <section class="section" id="games">
+      <h2>بازی‌های اصلی <span>MAIN ARCADE</span></h2>
+
+      <div class="games-grid">
+        <div class="card">
+          <h3>🎯 حدس عدد</h3>
+          <p>عدد مخفی رو پیدا کن!</p>
+          <input type="number" id="guessInput" placeholder="یک عدد بین 1 تا 100">
+          <button onclick="guessNumber()">حدس بزن</button>
+          <p id="guessResult"></p>
+        </div>
+
+        <div class="card">
+          <h3>✊ سنگ کاغذ قیچی</h3>
+          <p>با کامپیوتر رقابت کن!</p>
+          <button onclick="playRPS('سنگ')">✊ سنگ</button>
+          <button onclick="playRPS('کاغذ')">✋ کاغذ</button>
+          <button onclick="playRPS('قیچی')">✌ قیچی</button>
+          <p id="rpsResult"></p>
+        </div>
+      </div>
+
+      <!-- T-Rex -->
+      <div class="card trex-card">
+        <div class="trex-heading">
+          <div>
+            <span>ENDLESS RUNNER</span>
+            <h3>🦖 T-REX RUNNER</h3>
+            <p>بپر و از موانع عبور کن!</p>
+          </div>
+          <div class="trex-best">
+            BEST SCORE
+            <strong id="trexBest">0</strong>
+          </div>
+        </div>
+
+        <canvas id="trexCanvas" width="900" height="280"></canvas>
+
+        <div class="trex-controls">
+          <button onclick="startTrex()">شروع بازی</button>
+          <button onclick="jumpTrex()">پرش</button>
+          <strong id="trexScore">امتیاز: 0</strong>
+        </div>
+      </div>
+
+      <!-- Mini Games -->
+      <div class="arcade-heading">
+        <h3>🎮 مینی گیم‌ها</h3>
+        <p>بیش از ۲۰ بازی برای سرگرمی!</p>
+      </div>
+
+      <div class="mini-games-grid">
+        <div class="mini-game" onclick="openMiniGame('snake')"><span>🐍</span><h3>Snake</h3><p>مار بازی</p></div>
+        <div class="mini-game" onclick="openMiniGame('flappy')"><span>🐤</span><h3>Flappy Bird</h3><p>پرواز کن</p></div>
+        <div class="mini-game" onclick="openMiniGame('shooter')"><span>🚀</span><h3>Shooter</h3><p>تیراندازی آرکید</p></div>
+        <div class="mini-game" onclick="openMiniGame('breakout')"><span>🧱</span><h3>Breakout</h3><p>شکستن آجرها</p></div>
+        <div class="mini-game" onclick="openMiniGame('pong')"><span>🏓</span><h3>Pong</h3><p>پینگ پنگ</p></div>
+        <div class="mini-game" onclick="openMiniGame('memory')"><span>🧠</span><h3>Memory</h3><p>حافظه</p></div>
+        <div class="mini-game" onclick="openMiniGame('tictactoe')"><span>⭕</span><h3>Tic Tac Toe</h3><p>دوز</p></div>
+        <div class="mini-game" onclick="openMiniGame('minesweeper')"><span>💣</span><h3>Minesweeper</h3><p>مین روب</p></div>
+        <div class="mini-game" onclick="openMiniGame('2048')"><span>🔢</span><h3>2048</h3><p>ترکیب اعداد</p></div>
+        <div class="mini-game" onclick="openMiniGame('mole')"><span>🐹</span><h3>Whack a Mole</h3><p>موش‌ها</p></div>
+        <div class="mini-game" onclick="openMiniGame('reaction')"><span>⚡</span><h3>Reaction</h3><p>سرعت واکنش</p></div>
+        <div class="mini-game" onclick="openMiniGame('typing')"><span>⌨️</span><h3>Typing</h3><p>تایپ سریع</p></div>
+        <div class="mini-game" onclick="openMiniGame('color')"><span>🎨</span><h3>Color Match</h3><p>تشخیص رنگ</p></div>
+        <div class="mini-game" onclick="openMiniGame('simon')"><span>🔴</span><h3>Simon</h3><p>حافظه رنگی</p></div>
+        <div class="mini-game" onclick="openMiniGame('racing')"><span>🏎️</span><h3>Racing</h3><p>مسابقه ماشین</p></div>
+        <div class="mini-game" onclick="openMiniGame('basketball')"><span>🏀</span><h3>Basketball</h3><p>بسکتبال</p></div>
+        <div class="mini-game" onclick="openMiniGame('golf')"><span>⛳</span><h3>Golf</h3><p>گلف</p></div>
+        <div class="mini-game" onclick="openMiniGame('jumper')"><span>🦘</span><h3>Jumper</h3><p>پرش بی‌نهایت</p></div>
+        <div class="mini-game" onclick="openMiniGame('zombie')"><span>🧟</span><h3>Zombie</h3><p>بقا</p></div>
+        <div class="mini-game" onclick="openMiniGame('treasure')"><span>💎</span><h3>Treasure</h3><p>گنج‌یابی</p></div>
+      </div>
+
+      <div class="card mini-game-window" id="miniGameWindow">
+        <div class="mini-game-top">
+          <h3 id="miniGameTitle">بازی</h3>
+          <button onclick="closeMiniGame()">بستن ✖</button>
+        </div>
+        <div id="miniGameContent"></div>
+      </div>
+    </section>
+
+    <!-- Recommended -->
+    <section class="section" id="recommended">
+      <h2>بازی‌های پیشنهادی <span>RECOMMENDED GAMES</span></h2>
+      <div class="recommended-grid">
+        <div class="game-card"><span>⛏️</span><h3>Minecraft</h3><p>ساخت و بقا</p></div>
+        <div class="game-card"><span>🚗</span><h3>GTA V</h3><p>جهان باز</p></div>
+        <div class="game-card"><span>🌴</span><h3>GTA San Andreas</h3><p>ماجراجویی</p></div>
+        <div class="game-card"><span>🏙️</span><h3>Cities: Skylines</h3><p>شهرسازی</p></div>
+        <div class="game-card"><span>🚘</span><h3>Nomad Drive</h3><p>رانندگی</p></div>
+        <div class="game-card"><span>🎯</span><h3>OpenBattle</h3><p>رقابت آنلاین</p></div>
+        <div class="game-card"><span>🏃</span><h3>DDNet</h3><p>پارکور</p></div>
+        <div class="game-card"><span>🦖</span><h3>T-Rex</h3><p>بازی رکوردی</p></div>
+      </div>
+    </section>
+
+   <!-- Profile -->
+<section class="section" id="profile">
+  <h2>پروفایل بازیکن <span>PLAYER PROFILE</span></h2>
+
+  <div class="card profile-card">
+    <div class="avatar">🎮</div>
+
+    <h3 id="profileName">Player</h3>
+
+    <div class="player-rank" id="playerRankDisplay">
+      بدون رنک
+    </div>
+
+    <input id="nameInput" placeholder="اسم جدیدت">
+    <button onclick="changeName()">ذخیره اسم</button>
+
+    <!-- Rank Command Center -->
+    <div class="rank-command-center">
+      <h3>⚡ مرکز فرماندهی</h3>
+      <p>دستور مخصوص رنکت رو وارد کن:</p>
+
+      <input id="rankCommandInput" placeholder="مثلاً /profile">
+
+      <button onclick="useRankCommand(document.getElementById('rankCommandInput').value.trim())">
+        اجرای دستور
+      </button>
+    </div>
+  </div>
+</section>
+    <!-- Achievements -->
+    <section class="section" id="achievements">
+      <h2>دستاوردها <span>ACHIEVEMENTS</span></h2>
+      <div class="cards">
+        <div class="card">🏆 شروع کننده</div>
+        <div class="card">⭐ بازیکن حرفه‌ای</div>
+        <div class="card">🔥 رکوردشکن</div>
+      </div>
+    </section>
+
+    <!-- Wheel -->
+    <section class="section" id="wheel">
+      <h2>گردونه شانس <span>LUCKY WHEEL</span></h2>
+      <div class="card wheel-card">
+        <div class="wheel-pointer">▼</div>
+        <div id="wheelCircle">🎁</div>
+        <button onclick="spinWheel()">چرخاندن گردونه</button>
+        <p id="wheelResult">شانس خودت رو امتحان کن!</p>
+      </div>
+    </section>
+
+    <!-- Mission -->
+    <section class="section" id="mission">
+      <h2>ماموریت روزانه <span>DAILY MISSION</span></h2>
+      <div class="card">
+        <h3 id="missionTitle">ماموریت امروز</h3>
+        <p id="missionStatus">برای دریافت XP ماموریت رو کامل کن.</p>
+        <button onclick="completeMission()">تکمیل ماموریت</button>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="section" id="stats">
+      <h2>آمار بازیکن <span>PLAYER STATISTICS</span></h2>
+      <div class="dashboard-grid">
+        <div class="card"><h3>🎮 بازی‌ها</h3><div class="big-number" id="gamesPlayed">0</div></div>
+        <div class="card"><h3>⭐ کل XP</h3><div class="big-number" id="totalXP">0</div></div>
+        <div class="card"><h3>🏆 بهترین رکورد</h3><div class="big-number" id="statsBest">0</div></div>
+      </div>
+    </section>
+
+    <!-- Secret -->
+    <section class="section" id="secret">
+      <h2>اتاق مخفی <span>SECRET ROOM</span></h2>
+      <div class="card">
+        <h3>🔐 رمز مخفی رو وارد کن</h3>
+        <input id="secretInput" placeholder="رمز عبور">
+        <button onclick="checkSecret()">ورود</button>
+        <p id="secretResult"></p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <h2>ارتباط با ما <span>CONTACT</span></h2>
+      <div class="card">
+        <h3>📧 ایمیل</h3>
+        <p>Mahyarhajihashemi@gmail.com</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    MAHYARZONE 5.1 | DARK FANTASY GAMING EXPERIENCE
+  </footer>
+
+  <script src="script.js"></script>
+  <!-- MAHYARZONE XP SHOP -->
+<section class="section" id="shop">
+  <h2>فروشگاه ویژه <span>XP SHOP</span></h2>
+
+  <div class="card">
+    <h3>🏆 خرید رنک</h3>
+    <p>با XP خودت رنک بخر و قابلیت‌های جدید باز کن!</p>
+
+    <div class="shop-grid">
+
+      <div class="shop-item">
+        <h3>🥉 BRONZE</h3>
+        <p>500 XP</p>
+        <button onclick="buyRank('bronze')">خرید رنک</button>
+      </div>
+
+      <div class="shop-item">
+        <h3>🥈 SILVER</h3>
+        <p>1500 XP</p>
+        <button onclick="buyRank('silver')">خرید رنک</button>
+      </div>
+
+      <div class="shop-item">
+        <h3>🥇 GOLD</h3>
+        <p>3000 XP</p>
+        <button onclick="buyRank('gold')">خرید رنک</button>
+      </div>
+
+      <div class="shop-item">
+        <h3>💎 DIAMOND</h3>
+        <p>6000 XP</p>
+        <button onclick="buyRank('diamond')">خرید رنک</button>
+      </div>
+
+      <div class="shop-item">
+        <h3>👑 LEGEND</h3>
+        <p>10000 XP</p>
+        <button onclick="buyRank('legend')">خرید رنک</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+</body>
+</html>
